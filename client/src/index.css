@@ -1,0 +1,246 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --primary-1: #7765da;
+  --primary-2: #5767d0;
+  --primary-3: #4f0dce;
+  --surface: #f2f2f2;
+  --text-main: #373737;
+  --text-muted: #6e6e6e;
+
+  color: var(--text-main);
+  background: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid rgba(55, 55, 55, 0.12);
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(79, 13, 206, 0.06);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input,
+button {
+  border-radius: 10px;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(55, 55, 55, 0.2);
+}
+
+input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+button {
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+button.primary {
+  background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+  border-color: transparent;
+  color: white;
+  min-width: 160px;
+  font-weight: 600;
+}
+
+button.option {
+  width: 100%;
+  text-align: left;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.status {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(79, 13, 206, 0.08);
+  color: var(--primary-3);
+}
+
+.status.connected {
+  background: rgba(87, 103, 208, 0.14);
+  color: var(--primary-2);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.alert {
+  border: 1px solid rgba(79, 13, 206, 0.25);
+  background: rgba(119, 101, 218, 0.09);
+  color: var(--primary-3);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.timer {
+  display: inline-flex;
+  background: rgba(119, 101, 218, 0.14);
+  color: var(--primary-3);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(87, 103, 208, 0.2);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-1), var(--primary-3));
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  border: 1px solid rgba(55, 55, 55, 0.14);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--primary-3), var(--primary-1));
+}
+
+.role-card {
+  max-width: 660px;
+  margin: 70px auto 0;
+  text-align: center;
+}
+
+.role-card h1 {
+  margin: 18px 0 10px;
+  font-size: 44px;
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.role-option {
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 16px;
+  background: transparent;
+}
+
+.role-option strong {
+  font-size: 20px;
+}
+
+.role-option span {
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.role-option.selected {
+  border-color: var(--primary-2);
+  box-shadow: inset 0 0 0 1px var(--primary-2);
+}
+
+.role-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .role-card {
+    margin-top: 20px;
+  }
+
+  .role-card h1 {
+    font-size: 32px;
+  }
+
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+}
